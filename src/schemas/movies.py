@@ -87,6 +87,13 @@ class MovieUpdateSchema(BaseModel):
     overview: str | None = None
     date: datetime.date | None = None
 
+    @field_validator("*")
+    @classmethod
+    def forbid_null(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("Field cannot be null.")
+        return value
+
     @field_validator("date")
     @classmethod
     def validate_date(cls, value: datetime.date | None) -> datetime.date | None:
