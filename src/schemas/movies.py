@@ -65,7 +65,7 @@ class MovieCreateSchema(BaseModel):
     status: MovieStatusEnum
     date: datetime.date
     overview: str
-    country: str
+    country: str = Field(pattern=r"^[A-Z]{2,3}$")
     genres: list[str]
     languages: list[str]
     actors: list[str]
